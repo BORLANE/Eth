@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethniciacotonou | Maison de Beauté & Institut de Prestige</title>
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- TailWind CSS with custom luxury config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nacre: '#F9F6F0',
+                        silk: '#FAFAFA',
+                        imperial: '#1E1026',
+                        matteBlack: '#111111',
+                        royalGold: '#C5A880',
+                        royalGoldDark: '#9C7F59',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Leaflet CSS for Custom Premium Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-nacre text-matteBlack font-sans antialiased selection:bg-royalGold selection:text-white">
+
+    <!-- Top Luxury Announcement bar -->
+    <div class="bg-imperial text-nacre text-[10px] sm:text-xs tracking-[0.3em] py-3.5 text-center uppercase border-b border-royalGold/20 font-sans font-light px-4">
+        Par amour du Bien-être et du travail bien fait • Depuis 2013 à Cotonou
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-nacre/95 backdrop-blur-md border-b border-royalGold/10">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            <div class="flex flex-col">
+                <span class="font-serif text-2xl lg:text-3xl tracking-[0.15em] uppercase font-bold text-imperial">ETHNICIA</span>
+                <span class="text-[9px] tracking-[0.5em] uppercase text-royalGold font-semibold -mt-1 pl-1">COTONOU</span>
+            </div>
+            <nav class="hidden md:flex space-x-12 text-[11px] tracking-[0.25em] uppercase font-medium">
+                <a href="#rituels" class="text-matteBlack hover:text-royalGold transition-colors">Les Rituels</a>
+                <a href="#temoignages" class="text-matteBlack hover:text-royalGold transition-colors">Avis de Prestige</a>
+                <a href="#localisation" class="text-matteBlack hover:text-royalGold transition-colors">L'Adresse</a>
+                <a href="#reservation" class="text-matteBlack hover:text-royalGold transition-colors">Réservation</a>
+            </nav>
+            <div>
+                <a href="#reservation" class="inline-block border border-royalGold text-royalGold hover:bg-imperial hover:text-white hover:border-imperial px-7 py-3 text-[11px] tracking-[0.2em] uppercase font-medium transition-all duration-300">
+                    Prendre Rendez-vous
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (L'Éclat) -->
+    <section class="relative min-h-[85vh] flex items-center justify-center py-24 bg-gradient-to-b from-nacre to-silk overflow-hidden px-6 border-b border-royalGold/15">
+        <div class="absolute inset-0 opacity-[0.02] pointer-events-none bg-[radial-gradient(#C5A880_1.5px,transparent_1.5px)] [background-size:32px_32px]"></div>
+        
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="mb-8 flex justify-center items-center gap-3">
+                <span class="h-[1px] w-12 bg-royalGold"></span>
+                <span class="text-xs tracking-[0.4em] uppercase text-royalGold font-semibold">Maison d'Exception</span>
+                <span class="h-[1px] w-12 bg-royalGold"></span>
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-light text-imperial leading-[1.15] mb-10 tracking-tight">
+                L'excellence de la beauté et du bien-être à Cotonou
+            </h1>
+            
+            <p class="text-base sm:text-lg lg:text-xl text-imperial/80 max-w-3xl mx-auto font-light leading-relaxed mb-14 px-4">
+                Depuis 2013, nous mettons à cœur de vous offrir la qualité, le professionnel et les meilleurs produits de soin au sein d'une atmosphère d'une sérénité absolue.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-5">
+                <a href="#reservation" class="w-full sm:w-auto bg-imperial hover:bg-royalGold text-white hover:text-imperial px-10 py-5 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300">
+                    Réserver mon expérience exclusive
+                </a>
+                <a href="#rituels" class="w-full sm:w-auto border border-imperial/35 hover:border-royalGold text-imperial hover:text-royalGold px-10 py-5 text-xs tracking-[0.25em] uppercase font-semibold transition-all duration-300">
+                    Découvrir les rituels
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Pillars (High Fashion Editorial Block) -->
+    <section class="py-16 bg-imperial text-nacre relative">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-4 items-center text-center">
+            <div class="space-y-3 px-4">
+                <p class="text-royalGold text-[11px] tracking-[0.3em] uppercase">Savoir-faire</p>
+                <p class="font-serif text-xl font-light">Artisans de la Beauté depuis 2013</p>
+            </div>
+            <div class="border-y md:border-y-0 md:border-x border-royalGold/20 py-8 md:py-2 space-y-3 px-4">
+                <p class="text-royalGold text-[11px] tracking-[0.3em] uppercase">Prestige & Soins</p>
+                <p class="font-serif text-xl font-light">Produits Sélectionnés de Haute Gamme</p>
+            </div>
+            <div class="space-y-3 px-4">
+                <p class="text-royalGold text-[11px] tracking-[0.3em] uppercase">Expérience Unique</p>
+                <p class="font-serif text-xl font-light">Salon Privatisé & Service d'Élite</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Les Rituels de Soins) -->
+    <section id="rituels" class="py-28 bg-silk relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <p class="text-xs tracking-[0.35em] uppercase text-royalGold font-semibold mb-4">La Carte Signature de l'Institut</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-imperial font-light">Nos Rituels de Soins</h2>
+                <div class="w-32 h-[1px] bg-royalGold mx-auto mt-8"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <!-- Service 1 -->
+                <div class="bg-nacre border border-royalGold/20 p-10 hover:border-royalGold/60 transition-all duration-300 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="text-royalGold mb-8">
+                            <i data-lucide="scissors" class="w-8 h-8 stroke-[1]"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-imperial mb-5 font-light">Haute Coiffure, Tresses & Défrisage</h3>
+                        <p class="text-[14px] text-imperial/75 leading-relaxed font-light mb-8">
+                            Sublimez votre chevelure grâce à l'expertise de nos maîtres coiffeurs. Des tresses d'une précision millimétrée, des soins protecteurs profonds et des défrisages soignés pour préserver l'éclat de votre fibre.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-royalGold/15 flex justify-between items-center">
+                        <span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-royalGold">Prestation Signature</span>
+                        <a href="#reservation" class="text-[11px] uppercase tracking-widest font-bold text-imperial hover:text-royalGold transition-colors">Réserver</a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-nacre border border-royalGold/20 p-10 hover:border-royalGold/60 transition-all duration-300 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="text-royalGold mb-8">
+                            <i data-lucide="crown" class="w-8 h-8 stroke-[1]"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-imperial mb-5 font-light">Extensions de cheveux & Locks</h3>
+                        <p class="text-[14px] text-imperial/75 leading-relaxed font-light mb-8">
+                            Extensions de cheveux de qualité exceptionnelle pour un volume et une longueur sublimes. Installation de locks et entretien méticuleux selon les protocoles de notre maison de prestige.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-royalGold/15 flex justify-between items-center">
+                        <span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-royalGold">Haute Couture</span>
+                        <a href="#reservation" class="text-[11px] uppercase tracking-widest font-bold text-imperial hover:text-royalGold transition-colors">Réserver</a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-nacre border border-royalGold/20 p-10 hover:border-royalGold/60 transition-all duration-300 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="text-royalGold mb-8">
+                            <i data-lucide="sparkles" class="w-8 h-8 stroke-[1]"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-imperial mb-5 font-light">Onglerie d'Exception</h3>
+                        <p class="text-[14px] text-imperial/75 leading-relaxed font-light mb-8">
+                            Manucure et pédicure d'exception. Pose de résine, gel et vernis semi-permanent de prestige. Finitions artistiques soignées pour des mains parfaites et étincelantes.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-royalGold/15 flex justify-between items-center">
+                        <span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-royalGold">Soin d'Élite</span>
+                        <a href="#reservation" class="text-[11px] uppercase tracking-widest font-bold text-imperial hover:text-royalGold transition-colors">Réserver</a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-nacre border border-royalGold/20 p-10 hover:border-royalGold/60 transition-all duration-300 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="text-royalGold mb-8">
+                            <i data-lucide="flower" class="w-8 h-8 stroke-[1]"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-imperial mb-5 font-light">Esthétique & Épilation délicate</h3>
+                        <p class="text-[14px] text-imperial/75 leading-relaxed font-light mb-8">
+                            Découvrez une peau douce et soyeuse grâce à notre cire délicate d'une douceur protectrice. Nos esthéticiennes qualifiées veillent à votre bien-être absolu à chaque instant.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-royalGold/15 flex justify-between items-center">
+                        <span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-royalGold">Douceur Infinie</span>
+                        <a href="#reservation" class="text-[11px] uppercase tracking-widest font-bold text-imperial hover:text-royalGold transition-colors">Réserver</a>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-nacre border border-royalGold/20 p-10 hover:border-royalGold/60 transition-all duration-300 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="text-royalGold mb-8">
+                            <i data-lucide="palette" class="w-8 h-8 stroke-[1]"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-imperial mb-5 font-light">Maquillage Professionnel</h3>
+                        <p class="text-[14px] text-imperial/75 leading-relaxed font-light mb-8">
+                            Pour un mariage d'exception, un gala ou un événement mondain, notre maquillage sur mesure révèle l'harmonie et l'éclat de vos traits avec finesse.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-royalGold/15 flex justify-between items-center">
+                        <span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-royalGold">Mise en Beauté</span>
+                        <a href="#reservation" class="text-[11px] uppercase tracking-widest font-bold text-imperial hover:text-royalGold transition-colors">Réserver</a>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-nacre border border-royalGold/20 p-10 hover:border-royalGold/60 transition-all duration-300 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="text-royalGold mb-8">
+                            <i data-lucide="heart" class="w-8 h-8 stroke-[1]"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-imperial mb-5 font-light">Massages & Rituels Bien-être</h3>
+                        <p class="text-[14px] text-imperial/75 leading-relaxed font-light mb-8">
+                            Vivez des rituels ancestraux revitalisants. Massages relaxants au bambou ou rituel d'exception aux pierres chaudes pour délier profondément les tensions du corps.
+                        </p>
+                    </div>
+                    <div class="pt-6 border-t border-royalGold/15 flex justify-between items-center">
+                        <span class="text-[10px] tracking-[0.2em] uppercase font-semibold text-royalGold">Sérénité Absolue</span>
+                        <a href="#reservation" class="text-[11px] uppercase tracking-widest font-bold text-imperial hover:text-royalGold transition-colors">Réserver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="temoignages" class="py-28 bg-nacre border-t border-royalGold/15 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <p class="text-xs tracking-[0.35em] uppercase text-royalGold font-semibold mb-4">La Voix de l'Excellence</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-imperial font-light">L'expérience de nos Hôtes</h2>
+                
+                <div class="flex items-center justify-center gap-1.5 mt-8 mb-3">
+                    <i data-lucide="star" class="w-5 h-5 fill-royalGold text-royalGold"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-royalGold text-royalGold"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-royalGold text-royalGold"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-royalGold text-royalGold"></i>
+                    <i data-lucide="star" class="w-5 h-5 fill-royalGold/40 text-royalGold"></i>
+                </div>
+                <p class="text-xs tracking-[0.25em] text-imperial uppercase font-semibold">
+                    Note Globale : 4,4/5 <span class="text-royalGold/90">(182 Avis Google)</span>
+                </p>
+                <div class="w-32 h-[1px] bg-royalGold mx-auto mt-8"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
+                <!-- Review 1 -->
+                <div class="bg-silk p-10 border border-royalGold/15 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 mb-5 text-royalGold">
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                        </div>
+                        <p class="italic text-imperial/90 font-serif leading-relaxed text-[16px] mb-8">
+                            "C’tétait ma toute première fois à la cire et j’avoue que j’appréhendais beaucoup… mais la dame qui s’est occupée de moi a été exceptionnelle. D’une douceur, d’une patience et d’un professionnalisme rares, elle a su me mettre en confiance."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-royalGold/15 pt-5">
+                        <div class="w-10 h-[1px] bg-royalGold"></div>
+                        <span class="text-[11px] uppercase tracking-[0.25em] font-bold text-imperial">Irys TJ</span>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-silk p-10 border border-royalGold/15 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 mb-5 text-royalGold">
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                        </div>
+                        <p class="italic text-imperial/90 font-serif leading-relaxed text-[16px] mb-8">
+                            "Professionnalisme, courtoisie, discrétion. J'ai été reçue par un personnel au rendez-vous pour l'ensemble des prestations. A recommander."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-royalGold/15 pt-5">
+                        <div class="w-10 h-[1px] bg-royalGold"></div>
+                        <span class="text-[11px] uppercase tracking-[0.25em] font-bold text-imperial">Gina Aklé</span>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-silk p-10 border border-royalGold/15 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 mb-5 text-royalGold">
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                        </div>
+                        <p class="italic text-imperial/90 font-serif leading-relaxed text-[16px] mb-8">
+                            "Aujourd’hui, j’ai fait un massage au bambou et c’était vraiment génial ! L’accueil était chaleureux et très professionnel. L’équipe est polie, souriante et met tout de suite à l’aise. 😊"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-royalGold/15 pt-5">
+                        <div class="w-10 h-[1px] bg-royalGold"></div>
+                        <span class="text-[11px] uppercase tracking-[0.25em] font-bold text-imperial">Karen BEMBO</span>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="bg-silk p-10 border border-royalGold/15 relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-1 mb-5 text-royalGold">
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-royalGold text-royalGold"></i>
+                        </div>
+                        <p class="italic text-imperial/90 font-serif leading-relaxed text-[16px] mb-8">
+                            "Accueil exceptionnel, équipe bienveillante et efficace. Diagnostic professionnel, clair et honnête, sans aucune vente forcée. Les conseils sont personnalisés et pertinents."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 border-t border-royalGold/15 pt-5">
+                        <div class="w-10 h-[1px] bg-royalGold"></div>
+                        <span class="text-[11px] uppercase tracking-[0.25em] font-bold text-imperial">Ange AHO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localisation & Interactive Map -->
+    <section id="localisation" class="py-24 bg-silk relative border-t border-royalGold/15">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                
+                <!-- Left Info Details -->
+                <div class="lg:col-span-5 space-y-10">
+                    <div>
+                        <p class="text-xs tracking-[0.35em] uppercase text-royalGold font-semibold mb-4">Rejoignez l'Établissement</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-imperial font-light mb-6">Notre Localisation</h2>
+                        <p class="text-sm text-imperial/80 font-light leading-relaxed mb-8">
+                            Idéalement situé au cœur de Cotonou, notre sanctuaire vous invite à vivre une expérience de mise en beauté incomparable dans un cadre feutré et intimiste.
+                        </p>
+                        <div class="space-y-5 text-sm font-light">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 border border-royalGold/30 rounded-full flex items-center justify-center text-royalGold shrink-0">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                </div>
+                                <div class="pt-1">
+                                    <p class="font-semibold text-imperial">Adresse</p>
+                                    <p class="text-imperial/70">Ethniciacotonou, Cotonou, Bénin</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 border border-royalGold/30 rounded-full flex items-center justify-center text-royalGold shrink-0">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                </div>
+                                <div class="pt-1">
+                                    <p class="font-semibold text-imperial">Téléphone &amp; WhatsApp</p>
+                                    <p class="text-imperial/70">+229 01 95 01 05 05</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Premium Map Container -->
+                <div class="lg:col-span-7">
+                    <div class="w-full h-[400px] border border-royalGold/30 shadow-2xl overflow-hidden relative bg-nacre" id="interactive-map">
+                        <!-- Leaflet Map Mount Point -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Module (WhatsApp Dynamique) -->
+    <section id="reservation" class="py-28 bg-nacre relative border-t border-royalGold/15">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="bg-silk border border-royalGold/30 p-8 sm:p-14 shadow-2xl relative">
+                <!-- Golden top accent bar -->
+                <div class="absolute inset-x-0 top-0 h-1.5 bg-royalGold"></div>
+                
+                <div class="text-center mb-12">
+                    <p class="text-[10px] tracking-[0.4em] uppercase text-royalGold font-semibold mb-3">Conciergerie Privée</p>
+                    <h3 class="font-serif text-3xl text-imperial font-light">Planifier Votre Venue</h3>
+                    <div class="w-20 h-[1px] bg-royalGold/40 mx-auto mt-5"></div>
+                    <p class="text-xs text-imperial/60 mt-4 font-light">Veuillez renseigner vos préférences pour réserver votre rituel exclusif.</p>
+                </div>
+
+                <form id="booking-form" class="space-y-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div>
+                            <label for="prenom" class="block text-xs uppercase tracking-widest text-imperial/90 font-medium mb-3">Votre Prénom</label>
+                            <input type="text" id="prenom" required placeholder="Ex: Marie" 
+                                class="w-full bg-nacre border border-royalGold/20 focus:border-royalGold outline-none px-5 py-4 text-sm text-imperial font-light transition-all rounded-none">
+                        </div>
+                        <div>
+                            <label for="telephone" class="block text-xs uppercase tracking-widest text-imperial/90 font-medium mb-3">Votre Numéro de contact</label>
+                            <input type="tel" id="telephone" required placeholder="Ex: +229 01..." 
+                                class="w-full bg-nacre border border-royalGold/20 focus:border-royalGold outline-none px-5 py-4 text-sm text-imperial font-light transition-all rounded-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="service" class="block text-xs uppercase tracking-widest text-imperial/90 font-medium mb-3">Rituel de soin souhaité</label>
+                        <div class="relative">
+                            <select id="service" required 
+                                class="w-full bg-nacre border border-royalGold/20 focus:border-royalGold outline-none px-5 py-4 text-sm text-imperial font-light transition-all appearance-none cursor-pointer rounded-none pr-12">
+                                <option value="" disabled selected>-- Choisissez votre rituel --</option>
+                                <option value="Haute Coiffure, Tresses & Défrisage">Haute Coiffure, Tresses & Défrisage</option>
+                                <option value="Extensions de cheveux & Locks">Extensions de cheveux & Locks</option>
+                                <option value="Onglerie d'Exception (Manucure, Pédicure, etc.)">Onglerie d'Exception (Manucure, Pédicure, etc.)</option>
+                                <option value="Esthétique & Épilation délicate">Esthétique & Épilation délicate</option>
+                                <option value="Services de maquillage professionnel">Services de maquillage professionnel</option>
+                                <option value="Massages relaxants & Rituels bien-être">Massages relaxants & Rituels bien-être</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        <div>
+                            <label for="date" class="block text-xs uppercase tracking-widest text-imperial/90 font-medium mb-3">Date de votre choix</label>
+                            <input type="date" id="date" required 
+                                class="w-full bg-nacre border border-royalGold/20 focus:border-royalGold outline-none px-5 py-4 text-sm text-imperial font-light transition-all rounded-none">
+                        </div>
+                        <div>
+                            <label for="heure" class="block text-xs uppercase tracking-widest text-imperial/90 font-medium mb-3">Heure idéale</label>
+                            <input type="time" id="heure" required 
+                                class="w-full bg-nacre border border-royalGold/20 focus:border-royalGold outline-none px-5 py-4 text-sm text-imperial font-light transition-all rounded-none">
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-royalGold hover:bg-imperial text-white hover:text-nacre py-5 text-xs tracking-[0.25em] uppercase font-bold transition-all duration-300 flex items-center justify-center gap-3 mt-10 shadow-lg">
+                        <span>Confirmer ma venue sur WhatsApp 🟢</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-imperial text-nacre/70 py-20 border-t border-royalGold/20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex flex-col items-center justify-center mb-10">
+                <span class="font-serif text-3xl tracking-[0.15em] uppercase font-bold text-nacre">ETHNICIA</span>
+                <span class="text-[9px] tracking-[0.5em] uppercase text-royalGold font-semibold -mt-1 pl-1">COTONOU</span>
+                <p class="text-xs text-royalGold tracking-[0.3em] mt-5 uppercase">Par amour du Bien-être et du travail bien fait</p>
+            </div>
+            <div class="w-32 h-[1px] bg-royalGold/20 mx-auto mb-10"></div>
+            <p class="text-xs tracking-widest font-light text-nacre/50 mb-4">
+                © 2026 Ethniciacotonou. Tous droits réservés.
+            </p>
+            <p class="text-[10px] tracking-widest font-light text-nacre/40">
+                L'élégance absolue et la beauté sur-mesure au cœur du Bénin.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS & App Code -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" src="app.js"></script>
+</body>
+</html>
